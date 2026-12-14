@@ -1,0 +1,62 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import ModularLValues
+import RegistrySolution
+
+#check @UnipotentOrbit.unipotent_orbit_transcendence_classification
+#print axioms UnipotentOrbit.unipotent_orbit_transcendence_classification
+
+#check @ModularLValues.carlson_real_structure_and_twist_extraction
+#print axioms ModularLValues.carlson_real_structure_and_twist_extraction
+
+#check @ModularLValues.translation_subgroup_and_galois_equivariance
+#print axioms ModularLValues.translation_subgroup_and_galois_equivariance
+
+#check @ModularLValues.ramanujan_bound_and_hodge_tate_separation
+#print axioms ModularLValues.ramanujan_bound_and_hodge_tate_separation
+
+#check @ModularLValues.kf_multiplicity_closure_and_full_radical
+#print axioms ModularLValues.kf_multiplicity_closure_and_full_radical
+
+#check @ModularLValues.lie_goursat_and_hodge_off_diagonal_vanishing
+#print axioms ModularLValues.lie_goursat_and_hodge_off_diagonal_vanishing
+
+#check @ModularLValues.unipotent_orbit_polynomial_vanishing_and_independence
+#print axioms ModularLValues.unipotent_orbit_polynomial_vanishing_and_independence
+
+#check @ModularLValues.affine_linear_transcendence_degree_rank_law
+#print axioms ModularLValues.affine_linear_transcendence_degree_rank_law
+
+#check @ModularLValues.cusp_label_invariance_and_single_cusp_support
+#print axioms ModularLValues.cusp_label_invariance_and_single_cusp_support
+
+#check @ModularLValues.rankin_selberg_local_euler_identity
+#print axioms ModularLValues.rankin_selberg_local_euler_identity
+
+#check @ModularLValues.functional_equation_residue_and_nonvanishing_ratio
+#print axioms ModularLValues.functional_equation_residue_and_nonvanishing_ratio
+
+#check @ModularLValues.orbit_involution_and_subspace_avoidance
+#print axioms ModularLValues.orbit_involution_and_subspace_avoidance
+
+#check @ModularLValues.nv_modular_period_framework
+#print axioms ModularLValues.nv_modular_period_framework
+
+#check @ModularLValues.nv_elliptic_and_delta_input
+#print axioms ModularLValues.nv_elliptic_and_delta_input
+
+#check @ModularLValues.nv_mahler_measure_input
+#print axioms ModularLValues.nv_mahler_measure_input
+
+#check @ModularLValues.thm_2d_unipotent_independence
+#print axioms ModularLValues.thm_2d_unipotent_independence
+
+#check @ModularLValues.thm_main_noncritical_L_independence
+#print axioms ModularLValues.thm_main_noncritical_L_independence
+
+#check @ModularLValues.cor_elliptic_and_ramanujan_delta
+#print axioms ModularLValues.cor_elliptic_and_ramanujan_delta
+
+#check @ModularLValues.cor_mahler_measures_and_rank_law
+#print axioms ModularLValues.cor_mahler_measures_and_rank_law

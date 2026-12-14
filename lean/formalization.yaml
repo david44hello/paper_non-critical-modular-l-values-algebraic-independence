@@ -1,0 +1,167 @@
+version: v0.4
+project:
+  name: Unipotent-orbit algebraic independence and affine-linear transcendence-degree classification
+  description: >-
+    Lean proves UnipotentOrbit.unipotent_orbit_transcendence_classification,
+    extending the algebraic orbit-transfer engine in Section 5.5 and the
+    algebraic rank law in Corollary 1.5(2) of All Non-Critical Modular L-Values
+    Are Algebraically Independent Over Pure Geometric and Mixed Tate Periods.
+    Over any commutative ring R and block sizes m, n, it proves that
+    v -> blockNv v is an injective additive-to-multiplicative representation
+    acting on block-upper-triangular comparison matrices by
+    blockNv v * blockCW cV z cM = blockCW cV (z + v) cM while fixing cV and cM.
+    Over any field E, subfield K0 <= E, possibly dependent finite tuple
+    y : Fin k -> E, x : Fin m -> E, and any family S : Fin m -> Set E with each
+    S i infinite (forcing E infinite when m > 0, e.g. Q^m or Z^m in
+    characteristic zero, or E^m over any infinite field), it proves the exact
+    three-way equivalence between AlgebraicIndependent K0(y) x, polynomial
+    invariance on the full translated x-fiber (y, x + v) with y fixed, and
+    invariance on the Zariski-dense grid v i in S i; and proves exact
+    finite-coverage base-field descent to arbitrary intermediate subfields
+    K0 <= B <= E (with each S i infinite). For any field extension E / K,
+    algebraically independent inputs x : Fin t -> E, matrix
+    alpha : Matrix (Fin s) (Fin t) K, and shift beta : Fin s -> K, it proves
+    Algebra.trdeg K K(affineComb alpha beta x) = alpha.rank and
+    AlgebraicIndependent K (affineComb alpha beta x) <->
+    LinearIndependent K (fun a => alpha a) <-> alpha.rank = s. The geometric
+    Mumford-Tate group MT(W), G_Q-normality, K_f-multiplicity closure,
+    Lie-algebra Goursat in MHS_Q, modular regulators, Carlson period
+    extraction, the geometric period-orbit input, actual modular L-value
+    specializations of Theorems 1.1-1.2 and Corollaries 1.3-1.5(1)-(2), and 18
+    supporting library declarations remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AC, math.AG]
+  msc2020: [11J85, 12F20, 11F67]
+sources:
+- title: All Non-Critical Modular L-Values Are Algebraically Independent Over Pure Geometric and Mixed Tate Periods
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25177875
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25177875
+  relationship: formalizes
+  note: >-
+    Public v1.02 TeX, lines 855-883 (Section 5.5, Proof of Theorems 1.1 and
+    1.2) and lines 353-356, 896 (Corollary 1.5(2)). The comparison extends the
+    algebraic orbit-transfer engine to arbitrary fields and Zariski-dense
+    translated x-fibers (with each S i infinite) as an exact equivalence,
+    extends finite-coverage base-field descent to an exact equivalence, and
+    sharpens the algebraic rank law to an exact row-independence equivalence
+    for algebraically independent inputs.
+- title: "La conjecture de Weil : I"
+  authors: [Pierre Deligne]
+  id: 10.1007/BF02684373
+  type: paper
+  location: https://doi.org/10.1007/BF02684373
+  relationship: background
+  note: Background on Deligne's Ramanujan bound and modular Galois representations.
+- title: Motives for modular forms
+  authors: [A. J. Scholl]
+  id: 10.1007/BF01231194
+  type: paper
+  location: https://doi.org/10.1007/BF01231194
+  relationship: background
+  note: Background on Kuga-Sato motives attached to classical modular forms.
+- title: From L-series of elliptic curves to Mahler measures
+  authors: [Mathew Rogers, Wadim Zudilin]
+  id: 10.1112/S0010437X11007342
+  type: paper
+  location: https://doi.org/10.1112/S0010437X11007342
+  relationship: background
+  note: Background on explicit identities relating elliptic L-derivatives to logarithmic Mahler measures.
+related_formalizations:
+- id: lean/ModularLValues/Engines/UnipotentAndOrbit.lean
+  relationship: extends
+  note: >-
+    Extends the complex unipotent-orbit vanishing and finite-coverage descent
+    engine in ModularLValues.unipotent_orbit_polynomial_vanishing_and_independence
+    to arbitrary fields E, arbitrary infinite coordinate grids S in the
+    translated x-fiber, faithful blockNv group laws, and exact if-and-only-if
+    characterizations.
+- id: lean/ModularLValues/Engines/RankAndModular.lean
+  relationship: extends
+  note: >-
+    Extends ModularLValues.affine_linear_transcendence_degree_rank_law by
+    coupling the exact transcendence-degree rank law with the sharp equivalence
+    AlgebraicIndependent K (affineComb alpha beta x) <->
+    LinearIndependent K (fun a => alpha a) <-> alpha.rank = s for algebraically
+    independent inputs x.
+status:
+  completeness: partial
+  scope: >-
+    UnipotentOrbit.unipotent_orbit_transcendence_classification alone is
+    compared. No custom axioms or interface records are used. RegistrySolution
+    imports only Mathlib. RegistryChallenge contains one intentional comparison
+    placeholder. The solution and supporting library have no open proofs or
+    custom axioms. The 18 declarations of ModularLValues (11 unconditional
+    supporting engines, 3 abstract non-vacuity consistency witnesses, and 4
+    abstract conditional headline derivations) are separate and outside the
+    comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      ModularLValues library and authored, proved, and packaged the standalone
+      UnipotentOrbit theorem. Separate Google Gemini and OpenAI Codex sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem covers and strengthens the algebraic orbit-transfer
+    engine of Section 5.5 (from complex C^m-orbits to exact three-way
+    equivalences over arbitrary fields E and Zariski-dense translated x-fiber
+    grids with each S i infinite, plus exact finite-coverage base-field descent
+    to arbitrary K0 <= B <= E) and the algebraic rank law of Corollary 1.5(2)
+    (coupled with sharp row-independence equivalence for algebraically
+    independent inputs x). The geometric Mumford-Tate group MT(W),
+    G_Q-normality, K_f-multiplicity closure, Lie-algebra Goursat inside MHS_Q,
+    Deligne/Beilinson modular regulators, Carlson period extraction, the
+    geometric period-orbit input, the actual modular L-value specializations of
+    Theorems 1.1-1.2 and Corollaries 1.3-1.5(1)-(2), and the 18 supporting
+    ModularLValues declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all four coupled parts of
+    UnipotentOrbit.unipotent_orbit_transcendence_classification across edge
+    cases (zero dimensions, arbitrary characteristic, dependent y, finite vs.
+    infinite fields) and verified scope boundaries against public v1.02 Section
+    5.5 and Corollary 1.5(2).
+alignment:
+  namespace: UnipotentOrbit
+  statements:
+  - source: >-
+      (1) Over any commutative ring R and block dimensions m, n, v -> blockNv v
+      is an injective homomorphism from (Fin m -> R, +) into invertible block
+      matrices (blockNv 0 = 1, blockNv (v1 + v2) = blockNv v1 * blockNv v2,
+      inverse blockNv (-v)) acting on block comparison matrices by
+      blockNv v * blockCW cV z cM = blockCW cV (z + v) cM while fixing cV and
+      cM. (2) Over any field E, subfield K0 <= E, possibly dependent
+      y : Fin k -> E, x : Fin m -> E, and any family S : Fin m -> Set E with
+      each S i infinite (forcing E infinite when m > 0), AlgebraicIndependent
+      (IntermediateField.adjoin K0 (Set.range y)) x holds if and only if every
+      K0-polynomial vanishing at (y, x) vanishes on the full translated x-fiber
+      (y, x + v) with y fixed, and if and only if it vanishes on the
+      Zariski-dense grid (y, x + v) with v i in S i for every i. (3) For any
+      intermediate base subfield K0 <= B <= E and any family S with each S i
+      infinite, AlgebraicIndependent B x holds if and only if every finite
+      subset F of B is contained in K0(y) for some finite tuple y : Fin k -> E
+      satisfying OrbitInvariantOn K0 y x S. (4) For any field extension E / K,
+      algebraically independent inputs x : Fin t -> E, matrix
+      alpha : Matrix (Fin s) (Fin t) K, and shift beta : Fin s -> K,
+      Algebra.trdeg K (IntermediateField.adjoin K (Set.range (affineComb alpha
+      beta x))) = alpha.rank, AlgebraicIndependent K (affineComb alpha beta x)
+      iff LinearIndependent K (fun a => alpha a), and LinearIndependent K (fun
+      a => alpha a) iff alpha.rank = s.
+    lean: UnipotentOrbit.unipotent_orbit_transcendence_classification
+    module: RegistryChallenge
+    status: proved
