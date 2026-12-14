@@ -1,0 +1,13 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import ModularRankinSelberg
+public import RegistrySolution
+
+#print axioms ModularRankinSelberg.analytic_rankin_selberg_euler_cusp_collapse_and_func_eq_residue
+#print axioms ModularRankinSelberg.analytic_rankin_selberg_euler_product_all_primes
+#print axioms ModularRankinSelberg.cusp_label_hMu_invariance_and_phi2_support
+#print axioms ModularRankinSelberg.single_cusp_collapse_mod_q
+#print axioms ModularRankinSelberg.finite_group_nontrivial_char_sum_zero
+#print axioms ModularRankinSelberg.gamma_simple_pole_residue
+#print axioms ModularRankinSelberg.functional_equation_derivative_extraction
