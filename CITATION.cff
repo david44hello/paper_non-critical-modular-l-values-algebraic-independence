@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this manuscript, please cite it as below."
 type: article
 title: "All Non-Critical Modular L-Values Are Algebraically Independent Over Pure Geometric and Mixed Tate Periods"
-version: "2"
-date-released: "2026-12-17"
+version: "v3"
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.25177875"
 url: "https://github.com/david44hello/paper_non-critical-modular-l-values-algebraic-independence"
 authors:
